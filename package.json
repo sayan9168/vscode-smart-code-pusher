@@ -1,0 +1,75 @@
+{
+  "name": "smart-code-pusher",
+  "displayName": "Smart Code Pusher",
+  "description": "Describe a project in natural language → auto-generate files, commit & push to GitHub. Built for fast developers.",
+  "version": "0.1.0",
+  "publisher": "sayan9168",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Snippets",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "ai",
+    "scaffold",
+    "github",
+    "push",
+    "generator",
+    "boilerplate"
+  ],
+  "activationEvents": [
+    "onCommand:smartCodePusher.scaffold",
+    "onCommand:smartCodePusher.push",
+    "onCommand:smartCodePusher.commitAndPush"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "smartCodePusher.scaffold",
+        "title": "Smart Code Pusher: Scaffold Project from Description",
+        "category": "Smart Code Pusher"
+      },
+      {
+        "command": "smartCodePusher.commitAndPush",
+        "title": "Smart Code Pusher: Commit & Push",
+        "category": "Smart Code Pusher"
+      },
+      {
+        "command": "smartCodePusher.generateFile",
+        "title": "Smart Code Pusher: Generate Single File",
+        "category": "Smart Code Pusher"
+      }
+    ],
+    "configuration": {
+      "title": "Smart Code Pusher",
+      "properties": {
+        "smartCodePusher.defaultBranch": {
+          "type": "string",
+          "default": "main",
+          "description": "Default branch to push to"
+        },
+        "smartCodePusher.autoCommitMessage": {
+          "type": "string",
+          "default": "feat: scaffolded by Smart Code Pusher",
+          "description": "Default commit message"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "18.x",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}

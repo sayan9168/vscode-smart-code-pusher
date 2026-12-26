@@ -1,0 +1,1 @@
+.vscode/**\n.vscode-test/**\nsrc/**\n.gitignore\n**/tsconfig.json\n**/*.map\n**/*.ts\n!out/**\nnode_modules/**\n
